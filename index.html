@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2027年 未年 LINE年賀状メーカー</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf5ef;
+      --card: #ffffff;
+      --accent: #b83b3b;
+      --accent-dark: #932c2c;
+      --gold: #c59b43;
+      --text: #332924;
+      --muted: #76675e;
+      --border: #e5d8cb;
+      --soft: #f5ece2;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Zen Maru Gothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, #b83b3b 0%, #8f2d2d 100%);
+      color: #fff;
+      text-align: center;
+      padding: 20px 16px 18px;
+      box-shadow: 0 2px 8px rgba(143, 45, 45, 0.25);
+    }
+
+    header h1 {
+      margin: 0;
+      font-family: "Noto Serif JP", serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.08em;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      font-size: 0.85rem;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    .line-banner {
+      display: none;
+      background: #fff8e6;
+      border: 2px solid #e0b04f;
+      border-radius: 14px;
+      padding: 14px 14px 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(184, 130, 38, 0.15);
+    }
+
+    .line-banner-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #8a5600;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .line-banner-text {
+      font-size: 0.82rem;
+      color: #5c4318;
+      margin: 0 0 10px;
+      line-height: 1.5;
+    }
+
+    .btn-open-browser {
+      display: block;
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 10px;
+      background: #06c755;
+      color: #fff;
+      font-size: 0.98rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(6, 199, 85, 0.3);
+    }
+
+    .btn-open-browser:active {
+      background: #05a847;
+    }
+
+    .line-banner-sub {
+      font-size: 0.76rem;
+      color: #7a5c28;
+      margin: 8px 0 0;
+      line-height: 1.45;
+    }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(70, 48, 32, 0.05);
+    }
+
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin: 12px 0 6px;
+      color: var(--text);
+    }
+
+    label.field-label:first-of-type {
+      margin-top: 0;
+    }
+
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fffdfb;
+      color: var(--text);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 68px;
+    }
+
+    .upload-box {
+      border: 2px dashed var(--gold);
+      background: #fffbf2;
+      border-radius: 12px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .upload-box:active {
+      background: #f9efd8;
+    }
+
+    .upload-box .icon {
+      font-size: 1.8rem;
+      margin-bottom: 4px;
+    }
+
+    .upload-box .main-text {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .upload-box .sub-text {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    #imageInput,
+    #photoInput {
+      display: none;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 8px 0;
+      font-size: 0.92rem;
+    }
+
+    .toggle-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .toggle-row input[type="checkbox"],
+    .toggle-row input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    .color-row,
+    .frame-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .pos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .pos-grid .chip {
+      border-radius: 10px;
+      text-align: center;
+      padding: 8px 4px;
+      font-size: 0.82rem;
+    }
+
+    .headline-color-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .swatch-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #fffdfb;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .swatch-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(184, 59, 59, 0.2);
+      background: #fff5f3;
+    }
+
+    .swatch-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+    }
+
+    .color-btn,
+    .frame-btn {
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      background: #fffdfb;
+      color: var(--text);
+    }
+
+    .color-btn.active,
+    .frame-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(184, 59, 59, 0.2);
+      background: #fff5f3;
+      color: var(--accent);
+    }
+
+    .photo-settings {
+      margin-top: 12px;
+      padding: 12px;
+      background: #fcf8f3;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .preview-wrap {
+      text-align: center;
+      background: #eee4d9;
+      padding: 12px;
+      border-radius: 12px;
+    }
+
+    canvas {
+      display: none;
+    }
+
+    #previewImg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+      display: block;
+      margin: 0 auto;
+    }
+
+    .btn-save {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      margin-top: 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(184, 59, 59, 0.3);
+    }
+
+    .btn-save:active {
+      background: var(--accent-dark);
+      transform: translateY(1px);
+    }
+
+    .btn-sub {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .hint-box {
+      background: #f8f2ea;
+      border-left: 4px solid var(--gold);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .range-row span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      width: 28px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .range-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+    }
+
+    .prompt-helper {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .prompt-copy-btn {
+      margin-top: 6px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>2027年 未年 LINE年賀状メーカー</h1>
+    <p>羊のイラストやスマホの写真に、題字・挨拶・名前を重ねて保存できます</p>
+  </header>
+
+  <div class="container">
+    <!-- LINE内ブラウザで開いたときだけ表示される案内バー -->
+    <div class="line-banner" id="lineBanner">
+      <div class="line-banner-title">⚠️ LINEの画面で開いています</div>
+      <p class="line-banner-text">
+        画像をスムーズに保存するため、<strong>Chrome または Safari</strong> で開き直すことをおすすめします。
+      </p>
+      <button type="button" class="btn-open-browser" id="openExternalBtn">Chrome / Safari で開き直す</button>
+      <p class="line-banner-sub" id="lineBannerSub">
+        ※うまく切り替わらない場合は、画面右上の「<strong>︙</strong>」または「<strong>共有ボタン</strong>」から「他のブラウザで開く（Safari/Chromeで開く）」をタップしてください。
+      </p>
+    </div>
+
+    <!-- Step 1: 羊のイラスト読み込み -->
+    <section class="step-card">
+      <h2 class="step-title"><span class="step-badge">1</span>背景の画像を選ぶ（羊のイラスト・写真）</h2>
+      <div class="upload-box" id="uploadTrigger">
+        <div class="icon">🖼️</div>
+        <div class="main-text">タップしてイラストや写真を選ぶ</div>
+        <div class="sub-text">※羊のイラストでも、ご自身のスマホの写真でも使えます（外部送信なし）</div>
+      </div>
+      <input type="file" id="imageInput" accept="image/*" />
+
+      <div class="prompt-helper">
+        <div>羊のイラストを使いたい場合は、Geminiアプリで以下のような文章を送って先に画像を作ってみてください：</div>
+        <div class="chip-group" style="margin-top: 6px;">
+          <button type="button" class="chip prompt-preset" data-prompt="羽根つきをしているかわいい羊のやさしい和風水彩イラスト、文字なし、縦長">羽根つきと羊</button>
+          <button type="button" class="chip prompt-preset" data-prompt="門松のそばで笑顔のお辞儀をする羊のやさしい和風水彩イラスト、文字なし、縦長">門松と羊</button>
+          <button type="button" class="chip prompt-preset" data-prompt="初日の出の富士山と羊のやさしい和風水彩イラスト、文字なし、縦長">富士山と羊</button>
+        </div>
+        <div id="promptText" style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px;color:var(--text);">
+          羽根つきをしているかわいい羊のやさしい和風水彩イラスト、文字なし、縦長
+        </div>
+        <button type="button" class="prompt-copy-btn" id="copyPromptBtn">この文章をコピー</button>
+      </div>
+    </section>
+
+    <!-- Step 2: 自分の写真を追加（任意・1枚） -->
+    <section class="step-card">
+      <h2 class="step-title"><span class="step-badge">2</span>別の写真を枠に入れて重ねる（任意・1枚）</h2>
+      <div class="toggle-row">
+        <label><input type="radio" name="showPhoto" value="no" checked /> 入れない</label>
+        <label><input type="radio" name="showPhoto" value="yes" /> 入れる（1枚のみ）</label>
+      </div>
+
+      <div id="photoWrap" style="display:none; margin-top: 10px;">
+        <div class="upload-box" id="photoUploadTrigger" style="padding: 14px 12px;">
+          <div class="icon" style="font-size:1.5rem;">📷</div>
+          <div class="main-text" id="photoUploadText">タップして写真を選ぶ</div>
+          <div class="sub-text">縦長・横長どちらの写真も枠に自動で収まります</div>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" />
+
+        <div class="photo-settings">
+          <label class="field-label" style="margin-top:0;">写真の枠の形</label>
+          <div class="frame-row">
+            <button type="button" class="frame-btn active" data-frame="circle">丸枠</button>
+            <button type="button" class="frame-btn" data-frame="rounded">角丸枠</button>
+            <button type="button" class="frame-btn" data-frame="polaroid">チェキ風</button>
+          </div>
+
+          <label class="field-label">カード上の配置（9か所から選択）</label>
+          <div class="pos-grid" id="photoPosChips">
+            <button type="button" class="chip" data-pos="top-left">左上</button>
+            <button type="button" class="chip" data-pos="top-center">上中央</button>
+            <button type="button" class="chip active" data-pos="top-right">右上</button>
+            <button type="button" class="chip" data-pos="mid-left">左中央</button>
+            <button type="button" class="chip" data-pos="center">中央</button>
+            <button type="button" class="chip" data-pos="mid-right">右中央</button>
+            <button type="button" class="chip" data-pos="bottom-left">左下</button>
+            <button type="button" class="chip" data-pos="bottom-center">下中央</button>
+            <button type="button" class="chip" data-pos="bottom-right">右下</button>
+          </div>
+
+          <label class="field-label">写真の大きさ</label>
+          <div class="range-row">
+            <span>小</span>
+            <input type="range" id="photoSizeSlider" min="220" max="540" value="340" />
+            <span>大</span>
+          </div>
+
+          <label class="field-label">枠内の位置微調整（左右）</label>
+          <div class="range-row">
+            <span>左</span>
+            <input type="range" id="photoOffsetX" min="0" max="100" value="50" />
+            <span>右</span>
+          </div>
+
+          <label class="field-label">枠内の位置微調整（上下）</label>
+          <div class="range-row">
+            <span>上</span>
+            <input type="range" id="photoOffsetY" min="0" max="100" value="50" />
+            <span>下</span>
+          </div>
+
+          <label class="field-label">枠内のズーム</label>
+          <div class="range-row">
+            <span>1倍</span>
+            <input type="range" id="photoZoom" min="100" max="220" value="100" />
+            <span>拡大</span>
+          </div>
+
+          <button type="button" class="btn-sub" id="resetPhotoAdjBtn">位置・ズームを中央に戻す</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: 年始の言葉（題字・上部） -->
+    <section class="step-card">
+      <h2 class="step-title"><span class="step-badge">3</span>題字（年始の言葉）を選ぶ・色を決める</h2>
+      <div class="chip-group" id="headlineChips">
+        <button type="button" class="chip active" data-val="あけましておめでとうございます">あけましておめでとうございます</button>
+        <button type="button" class="chip" data-val="謹賀新年">謹賀新年</button>
+        <button type="button" class="chip" data-val="Happy New Year">Happy New Year</button>
+        <button type="button" class="chip" data-val="迎春">迎春</button>
+      </div>
+      <input type="text" id="headlineInput" value="あけましておめでとうございます" placeholder="自由に入力・編集できます" />
+
+      <label class="field-label">題字の文字色</label>
+      <div class="headline-color-row" id="headlineColorRow">
+        <button type="button" class="swatch-btn active" data-color="#a82424" data-stroke="rgba(255,252,245,0.92)">
+          <span class="swatch-dot" style="background:#a82424;"></span>えんじ
+        </button>
+        <button type="button" class="swatch-btn" data-color="#3b261d" data-stroke="rgba(255,252,245,0.92)">
+          <span class="swatch-dot" style="background:#3b261d;"></span>こげ茶
+        </button>
+        <button type="button" class="swatch-btn" data-color="#b58326" data-stroke="rgba(255,252,245,0.95)">
+          <span class="swatch-dot" style="background:#b58326;"></span>金色
+        </button>
+        <button type="button" class="swatch-btn" data-color="#2c5234" data-stroke="rgba(255,252,245,0.92)">
+          <span class="swatch-dot" style="background:#2c5234;"></span>深緑
+        </button>
+        <button type="button" class="swatch-btn" data-color="#ffffff" data-stroke="rgba(59,38,29,0.75)">
+          <span class="swatch-dot" style="background:#ffffff;"></span>白文字
+        </button>
+      </div>
+
+      <div class="toggle-row" style="margin-top:10px;">
+        <label><input type="checkbox" id="headlineBandToggle" /> 題字の後ろにもうっすら帯を敷く</label>
+      </div>
+
+      <label class="field-label">題字の位置（上下）</label>
+      <div class="range-row">
+        <span>上</span>
+        <input type="range" id="headlineYSlider" min="4" max="35" value="8" />
+        <span>下</span>
+      </div>
+    </section>
+
+    <!-- Step 4: ご挨拶の言葉（下部） -->
+    <section class="step-card">
+      <h2 class="step-title"><span class="step-badge">4</span>ご挨拶の言葉を選ぶ</h2>
+      <div class="chip-group" id="messageChips">
+        <button type="button" class="chip active" data-val="今年もよろしくお願いします。">今年もよろしくお願いします。</button>
+        <button type="button" class="chip" data-val="本年もどうぞよろしくお願いいたします。">本年もどうぞよろしくお願いいたします。</button>
+        <button type="button" class="chip" data-val="皆さまにとって笑顔あふれる一年になりますように。">笑顔あふれる一年になりますように</button>
+        <button type="button" class="chip" data-val="健やかで穏やかな一年をお過ごしください。">健やかで穏やかな一年を</button>
+      </div>
+      <textarea id="messageInput" placeholder="自由に入力・改行できます">今年もよろしくお願いします。</textarea>
+    </section>
+
+    <!-- Step 5: 名前・日付 -->
+    <section class="step-card">
+      <h2 class="step-title"><span class="step-badge">5</span>お名前と日付（令和9年 元旦）</h2>
+      <div class="toggle-row">
+        <label><input type="radio" name="showName" value="yes" checked /> 名前を入れる</label>
+        <label><input type="radio" name="showName" value="no" /> 入れない</label>
+      </div>
+      <div id="nameWrap">
+        <input type="text" id="nameInput" placeholder="例：山田 花子 / 吉田 惠子" value="" />
+      </div>
+
+      <div class="toggle-row" style="margin-top:12px;">
+        <label><input type="checkbox" id="showDateToggle" checked /> 一番下に日付を入れる</label>
+      </div>
+      <div id="dateWrap">
+        <input type="text" id="dateInput" value="令和9年  元旦" placeholder="例：令和9年  元旦" />
+      </div>
+    </section>
+
+    <!-- Step 6: 下部メッセージのデザイン調整 -->
+    <section class="step-card">
+      <h2 class="step-title"><span class="step-badge">6</span>ご挨拶・お名前のデザイン調整</h2>
+      <label class="field-label">文字の色</label>
+      <div class="color-row">
+        <button type="button" class="color-btn active" data-theme="dark" style="background:#fffdf8;color:#3b261d;">こげ茶（明）</button>
+        <button type="button" class="color-btn" data-theme="red" style="background:#fff8f6;color:#9e2a2b;">えんじ色</button>
+        <button type="button" class="color-btn" data-theme="white" style="background:#3e3531;color:#ffffff;">白文字</button>
+      </div>
+
+      <label class="field-label">読みやすさ</label>
+      <div class="toggle-row">
+        <label><input type="checkbox" id="bandToggle" checked /> ご挨拶の後ろにうっすら帯を敷く（おすすめ）</label>
+      </div>
+
+      <label class="field-label">ご挨拶・お名前の位置（上下）</label>
+      <div class="range-row">
+        <span>上</span>
+        <input type="range" id="posYSlider" min="55" max="88" value="80" />
+        <span>下</span>
+      </div>
+    </section>
+
+    <!-- Step 7: プレビュー＆保存 -->
+    <section class="step-card">
+      <h2 class="step-title"><span class="step-badge">7</span>できあがり・保存</h2>
+      <div class="preview-wrap">
+        <canvas id="cardCanvas" width="1080" height="1350"></canvas>
+        <img id="previewImg" alt="年賀状プレビュー" />
+      </div>
+
+      <button type="button" class="btn-save" id="saveBtn">この画像をスマホに保存する</button>
+
+      <div class="hint-box">
+        <strong>うまく保存できない場合（iPhone・LINEで開いている方）</strong><br />
+        上の<strong>完成画像を指で長押し</strong>して、「写真に保存」や「画像を保存」を選んでください。
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("cardCanvas");
+    const ctx = canvas.getContext("2d");
+    const previewImg = document.getElementById("previewImg");
+
+    const imageInput = document.getElementById("imageInput");
+    const uploadTrigger = document.getElementById("uploadTrigger");
+
+    const photoWrap = document.getElementById("photoWrap");
+    const photoInput = document.getElementById("photoInput");
+    const photoUploadTrigger = document.getElementById("photoUploadTrigger");
+    const photoUploadText = document.getElementById("photoUploadText");
+    const photoSizeSlider = document.getElementById("photoSizeSlider");
+    const photoOffsetX = document.getElementById("photoOffsetX");
+    const photoOffsetY = document.getElementById("photoOffsetY");
+    const photoZoom = document.getElementById("photoZoom");
+    const resetPhotoAdjBtn = document.getElementById("resetPhotoAdjBtn");
+
+    const headlineInput = document.getElementById("headlineInput");
+    const headlineBandToggle = document.getElementById("headlineBandToggle");
+    const headlineYSlider = document.getElementById("headlineYSlider");
+
+    const messageInput = document.getElementById("messageInput");
+    const nameInput = document.getElementById("nameInput");
+    const nameWrap = document.getElementById("nameWrap");
+    const showDateToggle = document.getElementById("showDateToggle");
+    const dateInput = document.getElementById("dateInput");
+    const dateWrap = document.getElementById("dateWrap");
+    const bandToggle = document.getElementById("bandToggle");
+    const posYSlider = document.getElementById("posYSlider");
+    const saveBtn = document.getElementById("saveBtn");
+
+    let userImage = null;
+    let userPhoto = null;
+    let currentFrame = "circle";
+    let currentPhotoPos = "top-right";
+    let currentTheme = "dark";
+    let headlineColor = "#a82424";
+    let headlineStroke = "rgba(255,252,245,0.92)";
+
+    const THEMES = {
+      dark: {
+        text: "#3b261d",
+        band: "rgba(255, 252, 245, 0.84)",
+        border: "rgba(197, 155, 67, 0.65)",
+        shadow: "rgba(255,255,255,0.75)"
+      },
+      red: {
+        text: "#6e2222",
+        band: "rgba(255, 250, 246, 0.86)",
+        border: "rgba(184, 59, 59, 0.45)",
+        shadow: "rgba(255,255,255,0.75)"
+      },
+      white: {
+        text: "#ffffff",
+        band: "rgba(42, 29, 24, 0.56)",
+        border: "rgba(255, 232, 163, 0.6)",
+        shadow: "rgba(0,0,0,0.55)"
+      }
+    };
+
+    // --- LINE内ブラウザ判定 & 外部ブラウザで開き直す ---
+    (function setupLineBanner() {
+      const ua = navigator.userAgent || "";
+      const isLine = /\bLine\//i.test(ua);
+      const hasExternalParam = new URLSearchParams(window.location.search).get("openExternalBrowser") === "1";
+
+      // LINE内ブラウザで開いているとき（またはまだパラメータなしで開いたとき）に表示
+      if (isLine || hasExternalParam === false) {
+        if (isLine) {
+          const lineBanner = document.getElementById("lineBanner");
+          const openBtn = document.getElementById("openExternalBtn");
+          lineBanner.style.display = "block";
+
+          openBtn.addEventListener("click", () => {
+            const url = new URL(window.location.href);
+            url.searchParams.set("openExternalBrowser", "1");
+            window.location.href = url.toString();
+          });
+        }
+      }
+    })();
+
+    // Background illustration upload
+    uploadTrigger.addEventListener("click", () => imageInput.click());
+    imageInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          userImage = img;
+          renderCard();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Optional photo toggle & upload
+    document.querySelectorAll('input[name="showPhoto"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        const show = document.querySelector('input[name="showPhoto"]:checked').value === "yes";
+        photoWrap.style.display = show ? "block" : "none";
+        renderCard();
+      });
+    });
+
+    photoUploadTrigger.addEventListener("click", () => photoInput.click());
+    photoInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          userPhoto = img;
+          photoUploadText.textContent = "写真を変更する（選択済み）";
+          photoOffsetX.value = 50;
+          photoOffsetY.value = 50;
+          photoZoom.value = 100;
+          renderCard();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.querySelectorAll(".frame-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".frame-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFrame = btn.dataset.frame;
+        renderCard();
+      });
+    });
+
+    document.querySelectorAll("#photoPosChips .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#photoPosChips .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        currentPhotoPos = chip.dataset.pos;
+        renderCard();
+      });
+    });
+
+    [photoSizeSlider, photoOffsetX, photoOffsetY, photoZoom].forEach((el) => {
+      el.addEventListener("input", renderCard);
+    });
+
+    resetPhotoAdjBtn.addEventListener("click", () => {
+      photoOffsetX.value = 50;
+      photoOffsetY.value = 50;
+      photoZoom.value = 100;
+      renderCard();
+    });
+
+    // Prompt helper
+    document.querySelectorAll(".prompt-preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("promptText").textContent = btn.dataset.prompt;
+      });
+    });
+
+    document.getElementById("copyPromptBtn").addEventListener("click", () => {
+      const text = document.getElementById("promptText").textContent.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("copyPromptBtn");
+        btn.textContent = "コピーしました！";
+        setTimeout(() => (btn.textContent = "この文章をコピー"), 1800);
+      }).catch(() => {
+        alert("コピーできませんでした。文章を長押ししてコピーしてください。");
+      });
+    });
+
+    // Chips
+    function bindChips(groupId, inputEl) {
+      const group = document.getElementById(groupId);
+      group.querySelectorAll(".chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          group.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          inputEl.value = chip.dataset.val;
+          renderCard();
+        });
+      });
+      inputEl.addEventListener("input", () => {
+        group.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+        renderCard();
+      });
+    }
+
+    bindChips("headlineChips", headlineInput);
+    bindChips("messageChips", messageInput);
+
+    // Headline color swatches
+    document.querySelectorAll("#headlineColorRow .swatch-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#headlineColorRow .swatch-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        headlineColor = btn.dataset.color;
+        headlineStroke = btn.dataset.stroke;
+        renderCard();
+      });
+    });
+
+    headlineBandToggle.addEventListener("change", renderCard);
+    headlineYSlider.addEventListener("input", renderCard);
+
+    // Name toggle
+    document.querySelectorAll('input[name="showName"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        const show = document.querySelector('input[name="showName"]:checked').value === "yes";
+        nameWrap.style.display = show ? "block" : "none";
+        renderCard();
+      });
+    });
+    nameInput.addEventListener("input", renderCard);
+
+    // Date toggle
+    showDateToggle.addEventListener("change", () => {
+      dateWrap.style.display = showDateToggle.checked ? "block" : "none";
+      renderCard();
+    });
+    dateInput.addEventListener("input", renderCard);
+
+    // Bottom theme colors
+    document.querySelectorAll(".color-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".color-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTheme = btn.dataset.theme;
+        renderCard();
+      });
+    });
+
+    bandToggle.addEventListener("change", renderCard);
+    posYSlider.addEventListener("input", renderCard);
+
+    function drawPlaceholderBackground(w, h) {
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, "#fdf6ea");
+      grad.addColorStop(1, "#f2e1c9");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = "rgba(197, 155, 67, 0.55)";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(36, 36, w - 72, h - 72);
+
+      ctx.beginPath();
+      ctx.arc(w / 2, h * 0.45, 150, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(184, 59, 59, 0.14)";
+      ctx.fill();
+
+      ctx.fillStyle = "#8a7565";
+      ctx.textAlign = "center";
+      ctx.font = '700 40px "Zen Maru Gothic", sans-serif';
+      ctx.fillText("ここに背景の画像が入ります", w / 2, h * 0.46);
+      ctx.font = '500 28px "Zen Maru Gothic", sans-serif';
+      ctx.fillText("「1. 背景の画像を選ぶ」からイラストや写真を読み込んでください", w / 2, h * 0.52);
+    }
+
+    function drawCoverImage(img, x, y, w, h, offsetXRatio = 0.5, offsetYRatio = 0.5, zoom = 1) {
+      const imgRatio = img.width / img.height;
+      const boxRatio = w / h;
+      let baseW, baseH;
+      if (imgRatio > boxRatio) {
+        baseH = h;
+        baseW = h * imgRatio;
+      } else {
+        baseW = w;
+        baseH = w / imgRatio;
+      }
+      const dw = baseW * zoom;
+      const dh = baseH * zoom;
+      const dx = x - (dw - w) * offsetXRatio;
+      const dy = y - (dh - h) * offsetYRatio;
+      ctx.drawImage(img, dx, dy, dw, dh);
+    }
+
+    function roundRectPath(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function drawPhotoFrame(w, h) {
+      const showPhoto = document.querySelector('input[name="showPhoto"]:checked').value === "yes";
+      if (!showPhoto || !userPhoto) return;
+
+      const size = Number(photoSizeSlider.value);
+      const offX = Number(photoOffsetX.value) / 100;
+      const offY = Number(photoOffsetY.value) / 100;
+      const zoom = Number(photoZoom.value) / 100;
+
+      const margin = 64;
+      const topY = 180 + size / 2;
+      const midY = h * 0.45;
+      const bottomY = h - 130 - size / 2;
+
+      let cx = w / 2;
+      let cy = topY;
+
+      if (currentPhotoPos === "top-left") {
+        cx = margin + size / 2; cy = topY;
+      } else if (currentPhotoPos === "top-center") {
+        cx = w / 2; cy = topY;
+      } else if (currentPhotoPos === "top-right") {
+        cx = w - margin - size / 2; cy = topY;
+      } else if (currentPhotoPos === "mid-left") {
+        cx = margin + size / 2; cy = midY;
+      } else if (currentPhotoPos === "center") {
+        cx = w / 2; cy = midY;
+      } else if (currentPhotoPos === "mid-right") {
+        cx = w - margin - size / 2; cy = midY;
+      } else if (currentPhotoPos === "bottom-left") {
+        cx = margin + size / 2; cy = bottomY;
+      } else if (currentPhotoPos === "bottom-center") {
+        cx = w / 2; cy = bottomY;
+      } else if (currentPhotoPos === "bottom-right") {
+        cx = w - margin - size / 2; cy = bottomY;
+      }
+
+      const x = cx - size / 2;
+      const y = cy - size / 2;
+
+      ctx.save();
+      ctx.shadowColor = "rgba(0, 0, 0, 0.22)";
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 6;
+
+      if (currentFrame === "circle") {
+        ctx.beginPath();
+        ctx.arc(cx, cy, size / 2 + 12, 0, Math.PI * 2);
+        ctx.fillStyle = "#fffdf9";
+        ctx.fill();
+        ctx.shadowColor = "transparent";
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = "#c59b43";
+        ctx.stroke();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, size / 2, 0, Math.PI * 2);
+        ctx.clip();
+        drawCoverImage(userPhoto, x, y, size, size, offX, offY, zoom);
+        ctx.restore();
+      } else if (currentFrame === "rounded") {
+        const fw = size;
+        const fh = size * 0.85;
+        const fx = cx - fw / 2;
+        const fy = cy - fh / 2;
+
+        roundRectPath(fx - 10, fy - 10, fw + 20, fh + 20, 34);
+        ctx.fillStyle = "#fffdf9";
+        ctx.fill();
+        ctx.shadowColor = "transparent";
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = "#c59b43";
+        ctx.stroke();
+
+        ctx.save();
+        roundRectPath(fx, fy, fw, fh, 24);
+        ctx.clip();
+        drawCoverImage(userPhoto, fx, fy, fw, fh, offX, offY, zoom);
+        ctx.restore();
+      } else {
+        const pad = 18;
+        const bottomPad = 54;
+        const fw = size;
+        const fh = size * 0.9;
+        const fx = cx - fw / 2;
+        const fy = cy - fh / 2;
+
+        ctx.translate(cx, cy);
+        ctx.rotate(-0.04);
+        ctx.translate(-cx, -cy);
+
+        roundRectPath(fx - pad, fy - pad, fw + pad * 2, fh + pad + bottomPad, 10);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.shadowColor = "transparent";
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#e2d6c8";
+        ctx.stroke();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(fx, fy, fw, fh);
+        ctx.clip();
+        drawCoverImage(userPhoto, fx, fy, fw, fh, offX, offY, zoom);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    function wrapText(text, maxWidth, font) {
+      ctx.font = font;
+      const paragraphs = text.split("\n");
+      const lines = [];
+      paragraphs.forEach((p) => {
+        if (p === "") {
+          lines.push("");
+          return;
+        }
+        let line = "";
+        for (let i = 0; i < p.length; i++) {
+          const testLine = line + p[i];
+          if (ctx.measureText(testLine).width > maxWidth && line !== "") {
+            lines.push(line);
+            line = p[i];
+          } else {
+            line = testLine;
+          }
+        }
+        if (line) lines.push(line);
+      });
+      return lines;
+    }
+
+    function renderCard() {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      if (userImage) {
+        drawCoverImage(userImage, 0, 0, w, h, 0.5, 0.5, 1);
+      } else {
+        drawPlaceholderBackground(w, h);
+      }
+
+      // Optional user photo
+      drawPhotoFrame(w, h);
+
+      // --- 題字（上部） ---
+      const headline = headlineInput.value.trim();
+      if (headline) {
+        const headlineFont = '700 60px "Noto Serif JP", serif';
+        const maxHeadlineW = w - 120;
+        const headlineLines = wrapText(headline, maxHeadlineW, headlineFont);
+        const lineH = 78;
+        const totalHeadlineH = headlineLines.length * lineH;
+        const padY = 24;
+        const boxH = totalHeadlineH + padY * 2;
+        const centerY = h * (Number(headlineYSlider.value) / 100);
+        let boxY = Math.max(24, centerY - boxH / 2);
+
+        if (headlineBandToggle.checked) {
+          const bx = 56;
+          const bw = w - 112;
+          ctx.save();
+          roundRectPath(bx, boxY, bw, boxH, 22);
+          ctx.fillStyle = headlineColor === "#ffffff" ? "rgba(42, 29, 24, 0.55)" : "rgba(255, 252, 245, 0.82)";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(197, 155, 67, 0.55)";
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.save();
+        ctx.font = headlineFont;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        ctx.lineJoin = "round";
+
+        let curY = boxY + padY;
+        headlineLines.forEach((line) => {
+          if (!headlineBandToggle.checked) {
+            ctx.lineWidth = 10;
+            ctx.strokeStyle = headlineStroke;
+            ctx.strokeText(line, w / 2, curY);
+          }
+          ctx.fillStyle = headlineColor;
+          ctx.fillText(line, w / 2, curY);
+          curY += lineH;
+        });
+        ctx.restore();
+      }
+
+      // --- ご挨拶・お名前（下部） ---
+      const theme = THEMES[currentTheme];
+      const message = messageInput.value.trim();
+      const showName = document.querySelector('input[name="showName"]:checked').value === "yes";
+      const name = showName ? nameInput.value.trim() : "";
+
+      if (message || name) {
+        const maxTextW = w - 160;
+        const messageFont = '500 38px "Zen Maru Gothic", sans-serif';
+        const nameFont = '700 38px "Noto Serif JP", serif';
+
+        const messageLines = message ? wrapText(message, maxTextW, messageFont) : [];
+        const messageH = messageLines.length * 56;
+        const nameH = name ? 60 : 0;
+        const gap = messageLines.length && name ? 18 : 0;
+        const totalTextH = messageH + gap + nameH;
+
+        const padY = 34;
+        const boxH = Math.max(totalTextH + padY * 2, 104);
+        const centerRatio = Number(posYSlider.value) / 100;
+        let boxY = h * centerRatio - boxH / 2;
+        boxY = Math.max(40, Math.min(h - boxH - 96, boxY));
+
+        if (bandToggle.checked) {
+          const bx = 56;
+          const bw = w - 112;
+          ctx.save();
+          roundRectPath(bx, boxY, bw, boxH, 24);
+          ctx.fillStyle = theme.band;
+          ctx.fill();
+          ctx.strokeStyle = theme.border;
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        ctx.shadowColor = bandToggle.checked ? "transparent" : theme.shadow;
+        ctx.shadowBlur = bandToggle.checked ? 0 : 8;
+
+        let curY = boxY + padY;
+        if (messageLines.length) {
+          ctx.font = messageFont;
+          ctx.fillStyle = theme.text;
+          messageLines.forEach((line) => {
+            ctx.fillText(line, w / 2, curY);
+            curY += 56;
+          });
+          curY += gap;
+        }
+
+        if (name) {
+          ctx.font = nameFont;
+          ctx.fillStyle = theme.text;
+          ctx.fillText(name, w / 2, curY + 4);
+        }
+        ctx.restore();
+      }
+
+      // --- 一番下の日付（令和9年  元旦） ---
+      const dateStr = showDateToggle.checked ? dateInput.value.trim() : "";
+      if (dateStr) {
+        ctx.save();
+        ctx.font = '700 32px "Noto Serif JP", serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.lineJoin = "round";
+        ctx.lineWidth = 7;
+        ctx.strokeStyle = currentTheme === "white" ? "rgba(42,29,24,0.75)" : "rgba(255,252,245,0.9)";
+        ctx.strokeText(dateStr, w / 2, h - 32);
+        ctx.fillStyle = currentTheme === "white" ? "#ffffff" : "#3b261d";
+        ctx.fillText(dateStr, w / 2, h - 32);
+        ctx.restore();
+      }
+
+      previewImg.src = canvas.toDataURL("image/png");
+    }
+
+    saveBtn.addEventListener("click", () => {
+      const dataUrl = canvas.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = "nengajo_2027.png";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(renderCard);
+    } else {
+      renderCard();
+    }
+  </script>
+</body>
+</html>
